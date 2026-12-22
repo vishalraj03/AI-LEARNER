@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0b1020;
+    color: #f8fafc;
+    color-scheme: dark;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0b1020;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.06] backdrop-blur-2xl border border-white/15 shadow-[0_16px_48px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.12)];
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:bg-white/[0.09] hover:border-violet-400/35 hover:shadow-[0_18px_50px_rgba(139,92,246,0.22),inset_0_1px_0_rgba(255,255,255,0.18)];
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition-all duration-200 hover:from-violet-500 hover:to-blue-500 hover:shadow-violet-500/40 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-5 py-2.5 text-sm font-semibold text-slate-100 backdrop-blur-md transition-all duration-200 hover:border-white/25 hover:bg-white/[0.12] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .input-dark {
+    @apply w-full rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3 text-sm text-white placeholder-slate-400 backdrop-blur-md outline-none transition-all duration-200 focus:border-violet-400/75 focus:bg-white/[0.08] focus:ring-2 focus:ring-violet-500/25;
+  }
+
+  select.input-dark option {
+    background-color: #0b1020;
+    color: #f8fafc;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-violet-400 via-indigo-300 to-blue-400 bg-clip-text text-transparent;
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 4.8vw, 3.75rem);
+    line-height: 1.08;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070a14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.45);
+}
